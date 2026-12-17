@@ -1,0 +1,6 @@
+{
+  "name": "FactCheck AI",
+  "description": "Real-time AI-powered fact-checking and rumor verification platform with Google Search grounding, trust scoring, and Live Rumor Radar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
