@@ -1,18 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FactCheck AI - Real-Time Fact & Rumor Verification</title>
-    <meta name="description" content="Real-time AI-powered fact-checking and rumor verification platform with Google Search grounding, trust scoring, and Live Rumor Radar." />
-    <meta property="og:title" content="FactCheck AI - Real-Time Fact & Rumor Verification" />
-    <meta property="og:description" content="Real-time AI-powered fact-checking and rumor verification platform with Google Search grounding, trust scoring, and Live Rumor Radar." />
+    <title>FactCheck AI - Real-Time Fact &amp; Rumor Verification</title>
+    <meta name="description" content="Real-time fact-checking and rumor verification desk with live news retrieval, calibrated truth scoring, and dated source citations." />
+    <meta property="og:title" content="FactCheck AI - Real-Time Fact &amp; Rumor Verification" />
+    <meta property="og:description" content="Real-time fact-checking and rumor verification desk with live news retrieval, calibrated truth scoring, and dated source citations." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('factcheck_ai_theme');
+          var isDark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

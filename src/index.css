@@ -1,1 +1,76 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+/* Crisp typography for markdown verification reports */
+.report-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.report-prose ul,
+.report-prose ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.report-prose ul {
+  list-style-type: disc;
+}
+
+.report-prose ol {
+  list-style-type: decimal;
+}
+
+.report-prose li + li {
+  margin-top: 0.25rem;
+}
+
+.report-prose strong {
+  font-weight: 600;
+  @apply text-slate-900 dark:text-slate-50;
+}
+
+.report-prose a {
+  @apply text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300;
+}
+
+.report-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  @apply rounded bg-slate-200/70 dark:bg-slate-700/70 px-1.5 py-0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  main,
+  footer {
+    transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+      color 180ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}

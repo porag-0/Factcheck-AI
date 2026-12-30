@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Globe2, BookOpen, Lock, MessageSquare } from 'lucide-react';
-import { Language } from '../types';
+import type { Language } from '../types';
 
 interface FooterProps {
   language: Language;
@@ -11,82 +11,82 @@ export const Footer: React.FC<FooterProps> = ({ language, onOpenBotModal }) => {
   const isBn = language === 'bn';
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-slate-900 text-slate-400 py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <footer className="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Col 1: Brand & Mission */}
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white">
+                <ShieldCheck className="h-5 w-5" strokeWidth={2} />
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">
-                FactCheck <span className="text-blue-400">AI</span>
+              <span className="text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
+                FactCheck <span className="text-blue-600 dark:text-blue-400">AI</span>
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
               {isBn
-                ? 'অনলাইন ভুয়া খবর ও বিভ্রান্তিকর তথ্যের বিরুদ্ধে নিরপেক্ষ রিয়েল-টাইম এআই গার্ডরেইল। নির্ভরযোগ্য সার্চ গ্রাউন্ডিং, অফিসিয়াল তথ্যকোষ ও আন্তর্জাতিক ফ্যাক্ট-চেকিং নীতিমালার সমন্বয়ে তৈরি।'
-                : 'Real-time automated AI rumor verification engine leveraging search grounding, transparent source citations, and hallucination guardrails to combat digital disinformation.'}
+                ? 'বর্তমান সংবাদ ও নির্ভরযোগ্য উৎসের ভিত্তিতে বাংলা ও ইংরেজি দাবি এবং স্ক্রিনশট যাচাই করার রিয়েল-টাইম ফ্যাক্ট-চেকিং প্ল্যাটফর্ম।'
+                : 'Real-time bilingual fact-checking platform that cross-checks claims and screenshots against current published news with dated source links.'}
             </p>
-            <div className="pt-2 flex items-center gap-4 text-xs text-slate-400">
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                {isBn ? 'সক্রিয় সার্ভার ও সার্চ গ্রাউন্ডিং' : 'Active Grounded Engine'}
-              </span>
-              <span>•</span>
-              <span>{isBn ? 'বাংলা ও ইংরেজি দ্বিভাষিক সমর্থন' : 'Bengali & English Support'}</span>
-            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {isBn
+                ? 'বাংলা ও ইংরেজি দ্বিভাষিক সমর্থন · ব্রাউজারে স্থানীয় ইতিহাস সংরক্ষিত থাকে'
+                : 'Bengali and English support · History stays stored locally in your browser'}
+            </p>
           </div>
 
-          {/* Col 2: Architecture & Guardrails */}
+          {/* Col 2: Methodology */}
           <div>
-            <h5 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">
-              {isBn ? 'প্রযুক্তি ও নীতিমালা' : 'Methodology & Standards'}
+            <h5 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
+              {isBn ? 'প্রযুক্তি ও নীতিমালা' : 'Methodology'}
             </h5>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li className="flex items-center gap-2">
-                <BookOpen className="h-3.5 w-3.5 text-blue-400" />
-                <span>{isBn ? 'IFCN ফ্যাক্ট-চেকিং নীতিমালা' : 'IFCN Code of Principles'}</span>
+                <BookOpen className="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0" strokeWidth={1.75} />
+                <span>{isBn ? 'IFCN ফ্যাক্ট-চেকিং নীতিমালা' : 'IFCN verification principles'}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Lock className="h-3.5 w-3.5 text-blue-400" />
-                <span>{isBn ? 'অ্যান্টি-হ্যালোসিনেশন ফিল্টার' : 'Anti-Hallucination Guardrails'}</span>
+                <Lock className="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0" strokeWidth={1.75} />
+                <span>{isBn ? 'সোর্স-ভিত্তিক বিশ্লেষণ' : 'Source-grounded analysis'}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Globe2 className="h-3.5 w-3.5 text-blue-400" />
-                <span>{isBn ? 'রিয়েল-টাইম সার্চ ইনডেক্স' : 'Real-Time Web Indexing'}</span>
+                <Globe2 className="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0" strokeWidth={1.75} />
+                <span>{isBn ? 'রিয়েল-টাইম সংবাদ অনুসন্ধান' : 'Live news cross-referencing'}</span>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Integrations & Community */}
+          {/* Col 3: Channels */}
           <div>
-            <h5 className="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">
-              {isBn ? 'ইন্টিগ্রেশন ও বট' : 'Integrations'}
+            <h5 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
+              {isBn ? 'ইন্টিগ্রেশন' : 'Channels'}
             </h5>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-sm">
               <li>
                 <button
+                  type="button"
                   onClick={onOpenBotModal}
-                  className="flex items-center gap-2 text-blue-400 hover:text-blue-300 transition cursor-pointer"
+                  className="flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-150 cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
-                  <MessageSquare className="h-3.5 w-3.5" />
-                  <span>{isBn ? 'টেলিগ্রাম বট কানেকশন' : 'Telegram Bot API'}</span>
+                  <MessageSquare className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                  <span>{isBn ? 'টেলিগ্রাম বট প্রিভিউ' : 'Telegram Bot Preview'}</span>
                 </button>
               </li>
-              <li className="text-slate-500">
-                {isBn ? 'হোয়াটসঅ্যাপ গ্রুপ ইন্টিগ্রেশন (পরবর্তী ধাপ)' : 'WhatsApp Integration (Phase 4)'}
-              </li>
-              <li className="text-slate-500">
-                {isBn ? 'পাবলিক রেস্ট এপিআই (/api/verify-fact)' : 'Public REST API Engine'}
+              <li className="text-slate-500 dark:text-slate-400">
+                {isBn ? 'লাইভ গুজব রাডার (৫ মিনিট পরপর আপডেট)' : 'Live Rumor Radar (5-min refresh)'}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} FactCheck AI. {isBn ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
+        <div className="mt-8 border-t border-slate-200 dark:border-slate-800 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <p className="tabular-nums">
+            © {new Date().getFullYear()} FactCheck AI. {isBn ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
+          </p>
+          <p>
+            {isBn ? 'শেয়ার করার আগে মূল উৎসটি যাচাই করুন।' : 'Always verify original primary sources before sharing.'}
+          </p>
         </div>
       </div>
     </footer>
